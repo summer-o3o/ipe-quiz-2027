@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>정처기 필기 2027</title>
+    <meta name="description" content="정보처리기사 필기 기출 연습 (2027 출제기준)" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/icons/icon-64.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="정처기 2027" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // 첫 그리기 전에 다크 모드 적용 (깜빡임 방지)
+      try {
+        var s = JSON.parse(localStorage.getItem('ipe-quiz/progress') || '{}')
+        var t = (s.state && s.state.settings && s.state.settings.theme) || 'system'
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

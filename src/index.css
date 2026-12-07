@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/* 다크 모드: <html class="dark"> 일 때 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * 디자인 토큰 한곳 모음.
+ * - 색: 라이트/다크 값은 :root / .dark 의 CSS 변수에서 바꾼다 (포인트·정답·오답·경고).
+ * - 글자·여백: clamp()로 화면 폭에 맞춰 부드럽게 커지고 작아진다.
+ */
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-on-primary: var(--c-on-primary);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-ok-ink: var(--c-ok-ink);
+  --color-bad: var(--c-bad);
+  --color-bad-soft: var(--c-bad-soft);
+  --color-bad-ink: var(--c-bad-ink);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-warn-ink: var(--c-warn-ink);
+  --color-flame: var(--c-flame);
+
+  /* 글자 크기 단계 (clamp) */
+  --text-2xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-xs: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
+  --text-sm: clamp(0.9rem, 0.86rem + 0.2vw, 0.98rem);
+  --text-base: clamp(1.02rem, 0.97rem + 0.25vw, 1.14rem);
+  --text-lg: clamp(1.12rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.28rem, 1.16rem + 0.6vw, 1.6rem);
+  --text-2xl: clamp(1.55rem, 1.35rem + 1vw, 2.1rem);
+  --text-3xl: clamp(1.9rem, 1.6rem + 1.6vw, 2.8rem);
+  --text-4xl: clamp(2.4rem, 1.9rem + 2.6vw, 3.8rem);
+
+  /* 여백 단계 (clamp): p-gutter, gap-card 처럼 쓴다 */
+  --spacing-gutter: clamp(1rem, 0.6rem + 2vw, 2.25rem);
+  --spacing-card: clamp(1rem, 0.85rem + 0.8vw, 1.6rem);
+  --spacing-stack: clamp(0.75rem, 0.6rem + 0.8vw, 1.25rem);
+  --spacing-tap: clamp(3.25rem, 3rem + 1vw, 3.75rem);
+
+  --radius-card: clamp(1rem, 0.9rem + 0.5vw, 1.4rem);
+
+  --animate-pop: pop 0.3s ease-out;
+  --animate-shake: shake 0.3s ease-in-out;
+  --animate-glow: glow 0.6s ease-out 0.3s 1;
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  @keyframes glow {
+    0% { outline: 3px solid color-mix(in oklab, var(--c-ok) 75%, transparent); outline-offset: 0; }
+    100% { outline: 3px solid transparent; outline-offset: 0.6rem; }
+  }
+}
+
+:root {
+  --c-bg: #ffffff;
+  --c-surface: #f4f5f8;
+  --c-surface-2: #eceef3;
+  --c-line: #e1e4ea;
+  --c-ink: #17191f;
+  --c-ink-2: #3c414c;
+  --c-muted: #6c7280;
+  --c-primary: #5b4cf0;
+  --c-primary-soft: #ecebff;
+  --c-on-primary: #ffffff;
+  --c-ok: #12a150;
+  --c-ok-soft: #e3f7ea;
+  --c-ok-ink: #0b6e36;
+  --c-bad: #e5484d;
+  --c-bad-soft: #fde8e8;
+  --c-bad-ink: #a8262b;
+  --c-warn: #e8a600;
+  --c-warn-soft: #fff6d9;
+  --c-warn-ink: #7a5600;
+  --c-flame: #ff7a1a;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #101216;
+  --c-surface: #1b1e24;
+  --c-surface-2: #252932;
+  --c-line: #2f343e;
+  --c-ink: #f1f2f5;
+  --c-ink-2: #c9ccd4;
+  --c-muted: #9298a5;
+  --c-primary: #8b80ff;
+  --c-primary-soft: #262245;
+  --c-on-primary: #ffffff;
+  --c-ok: #34c574;
+  --c-ok-soft: #12301f;
+  --c-ok-ink: #8de3b1;
+  --c-bad: #ff6b6f;
+  --c-bad-soft: #3a1a1c;
+  --c-bad-ink: #ffb1b3;
+  --c-warn: #f5c443;
+  --c-warn-soft: #34290d;
+  --c-warn-ink: #f8dc8b;
+  --c-flame: #ff9a4d;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--c-primary) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* 아이폰 아래 홈 막대 영역 피하기 */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 넓은 화면에서 1단 → 2단: 고정 폭이 아니라 비율(auto-fit + minmax)로 전환 */
+.auto-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+  gap: var(--spacing-gutter);
+  align-items: start;
+}
+.auto-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--spacing-stack);
+}
+
+.prose-q {
+  max-width: 70ch;
+}
+
+/* 동작 줄이기: 움직임을 거의 없앤다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 학습 포인트 형광펜: 글자 아래쪽 절반만 칠한다 (다크 모드에서는 어둡게) */
+mark.hl {
+  color: inherit;
+  background: linear-gradient(transparent 38%, #ffe866 38%);
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark mark.hl {
+  background: linear-gradient(transparent 38%, rgba(250, 204, 21, 0.38) 38%);
+}
+/* 오답 보기 키워드: 빨간 형광펜 (문제 조건과 어디가 안 맞는지) */
+mark.hl-bad {
+  color: inherit;
+  background: linear-gradient(transparent 38%, #ffc4c4 38%);
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark mark.hl-bad {
+  background: linear-gradient(transparent 38%, rgba(248, 113, 113, 0.4) 38%);
+}
+/* 오답 해설 앞 빨간 키워드 칩: 빨간 형광펜과 같은 색, 좁은 화면에서는 칩 안에서도 줄바꿈 */
+.bad-chip {
+  display: inline;
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.375rem;
+  background: #ffc4c4;
+  color: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark .bad-chip {
+  background: rgba(248, 113, 113, 0.4);
+}
+/* 정답 해설 위 노란 키워드 칩: 노란 형광펜과 같은 색, 모양은 빨간 칩과 같음 */
+.key-chip {
+  display: inline;
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.375rem;
+  background: #ffe866;
+  color: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark .key-chip {
+  background: rgba(250, 204, 21, 0.38);
+}
+
